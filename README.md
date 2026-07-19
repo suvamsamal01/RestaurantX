@@ -91,3 +91,20 @@ Ensure you have **Node.js** (v18+) installed.
 2. Go to repository **Settings > Pages**.
 3. Under **Build and deployment**, select **GitHub Actions** as the source.
 4. Select or write a Vite deployment action configuration, or compile manually and publish to a `gh-pages` branch.
+
+
+
+---
+
+## 👨‍💻 Author
+
+**Suvam Samal**
+
+- 🎓 B.Tech CSE, Centurion University
+- 💻 GitHub: https://github.com/suvamsamal01
+
+---
+
+## ⭐ Support
+
+If you like this project, please give it a ⭐ on GitHub!
