@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RestaurantX | Premium Fine Dining Experience</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Experience premium fine dining at RestaurantX. A glassmorphic culinary destination featuring gourmet pizzas, artisan burgers, authentic Indian & Chinese cuisines, and crafted drinks. Reserve your table online.">
+  <meta name="keywords" content="RestaurantX, fine dining, restaurant, book table, reservation, pizza, burger, cocktail, gourmet food, chef specials">
+  <meta name="author" content="RestaurantX team">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://restaurantx.netlify.app/">
+  <meta property="og:title" content="RestaurantX | Premium Fine Dining Experience">
+  <meta property="og:description" content="Experience premium fine dining at RestaurantX. A glassmorphic culinary destination featuring gourmet pizzas, artisan burgers, authentic Indian & Chinese cuisines.">
+  <meta property="og:image" content="https://restaurantx.netlify.app/assets/images/hero_bg.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://restaurantx.netlify.app/">
+  <meta property="twitter:title" content="RestaurantX | Premium Fine Dining Experience">
+  <meta property="twitter:description" content="Experience premium fine dining at RestaurantX. A glassmorphic culinary destination featuring gourmet pizzas, artisan burgers, authentic Indian & Chinese cuisines.">
+  <meta property="twitter:image" content="https://restaurantx.netlify.app/assets/images/hero_bg.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c2410c'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z'/%3E%3C/svg%3E">
+
+  <!-- Core CSS & JS (Vite handles linking and asset compilation) -->
+  <script type="module" src="/src/js/main.js" defer></script>
+  <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body class="bg-stone-50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 transition-colors duration-500 font-sans">
+
+  <!-- 1. Page Loader -->
+  <div id="loader" aria-hidden="true">
+    <div class="flex flex-col items-center gap-4">
+      <div class="loader-spinner"></div>
+      <p class="text-white font-display text-lg tracking-wider font-semibold animate-pulse">RESTAURANTX</p>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow hidden md:block" aria-hidden="true"></div>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-5" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2 group" aria-label="RestaurantX home">
+        <svg class="w-8 h-8 text-orange-600 dark:text-orange-500 group-hover:rotate-12 transition-transform duration-300 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+        <span class="font-display font-extrabold text-2xl tracking-wider bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent">
+          RESTAURANT<span class="text-stone-900 dark:text-stone-100">X</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Desktop Navigation">
+        <a href="#home" class="nav-link text-sm font-semibold tracking-wide text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors active">Home</a>
+        <a href="#menu" class="nav-link text-sm font-semibold tracking-wide text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Menu</a>
+        <a href="#about" class="nav-link text-sm font-semibold tracking-wide text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">About</a>
+        <a href="#gallery" class="nav-link text-sm font-semibold tracking-wide text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Gallery</a>
+        <a href="#reservation" class="nav-link text-sm font-semibold tracking-wide text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Reservation</a>
+        <a href="#contact" class="nav-link text-sm font-semibold tracking-wide text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-4">
+        <!-- Cart Status Icon -->
+        <div class="relative group cursor-pointer" aria-label="Shopping Cart">
+          <svg class="w-6 h-6 text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span id="cart-badge" class="absolute -top-2 -right-2 bg-orange-600 text-white font-semibold text-[10px] w-5 h-5 flex items-center justify-center rounded-full hidden transition-transform duration-300">0</span>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="p-2 rounded-xl glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors cursor-pointer" aria-label="Toggle Dark and Light Mode">
+          <!-- Moon Icon (Light mode default, click to go dark) -->
+          <svg id="theme-toggle-moon" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- Sun Icon (Dark mode active, click to go light) -->
+          <svg id="theme-toggle-sun" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <!-- Book Table Action Button -->
+        <a href="#reservation" class="hidden sm:inline-flex px-5 py-2.5 bg-gradient-to-r from-orange-700 to-orange-500 text-white rounded-xl font-semibold text-sm shadow-md hover:scale-105 hover:shadow-orange-600/20 active:scale-95 transition-all duration-300 cursor-pointer">
+          Book Table
+        </a>
+
+        <!-- Hamburger Icon (Mobile) -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors cursor-pointer" aria-label="Open mobile menu">
+          <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu Overlay -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-[100] bg-stone-950/80 backdrop-blur-md flex justify-end translate-x-full transition-transform duration-500" aria-hidden="true">
+    <div class="w-4/5 max-w-sm h-full bg-stone-50 dark:bg-stone-900 p-8 shadow-2xl flex flex-col">
+      <!-- Close drawer button -->
+      <div class="flex items-center justify-between mb-8">
+        <span class="font-display font-extrabold text-xl tracking-wider text-orange-600">RESTAURANTX</span>
+        <button id="mobile-menu-close" class="p-2 text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors cursor-pointer" aria-label="Close mobile menu">
+          <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <!-- Links inside Drawer -->
+      <nav class="flex flex-col gap-6" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link text-lg font-semibold text-stone-850 dark:text-stone-150 hover:text-orange-600 transition-colors">Home</a>
+        <a href="#menu" class="mobile-nav-link text-lg font-semibold text-stone-850 dark:text-stone-150 hover:text-orange-600 transition-colors">Menu</a>
+        <a href="#about" class="mobile-nav-link text-lg font-semibold text-stone-850 dark:text-stone-150 hover:text-orange-600 transition-colors">About</a>
+        <a href="#gallery" class="mobile-nav-link text-lg font-semibold text-stone-850 dark:text-stone-150 hover:text-orange-600 transition-colors">Gallery</a>
+        <a href="#reservation" class="mobile-nav-link text-lg font-semibold text-stone-850 dark:text-stone-150 hover:text-orange-600 transition-colors">Reservation</a>
+        <a href="#contact" class="mobile-nav-link text-lg font-semibold text-stone-850 dark:text-stone-150 hover:text-orange-600 transition-colors">Contact</a>
+      </nav>
+      <!-- Bottom button inside Drawer -->
+      <div class="mt-auto">
+        <a href="#reservation" class="mobile-nav-link w-full block text-center py-3 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition-colors">
+          Book Table Now
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==========================================
+         HERO SECTION (HOME)
+         ========================================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <!-- Muted Background Video / Fallback Gradient -->
+      <div class="absolute inset-0 z-0">
+        <!-- We use an elegant background styling that defaults to a moody dark video backdrop with glass overlays -->
+        <video autoplay muted loop playsinline class="w-full h-full object-cover brightness-40 dark:brightness-30" poster="assets/images/hero_bg.jpg">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-chef-preparing-a-fresh-vegetable-salad-41617-large.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-stone-950/40 via-stone-950/60 to-stone-50 dark:to-stone-950 transition-colors duration-500"></div>
+      </div>
+
+      <!-- Floating food particles animation behind text -->
+      <div class="absolute inset-0 pointer-events-none z-10 overflow-hidden" aria-hidden="true">
+        <!-- SVG Floating Leaf 1 -->
+        <svg class="absolute w-12 h-12 text-emerald-500/25 floating-element top-1/4 left-10" style="animation-delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 8C8 10 5.9 16.1 5.1 19c-.1.3.1.6.4.5c2.9-.8 9-2.9 11-11.9c.2-.7-.5-1.3-1.1-.9z"/>
+        </svg>
+        <!-- SVG Floating Chili 2 -->
+        <svg class="absolute w-10 h-10 text-orange-500/20 floating-element bottom-1/4 right-16" style="animation-delay: 2s;" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.02 9 9 9c3.27 0 6.13-1.74 7.71-4.34c.32-.53-.16-1.16-.76-.98c-2.3.69-4.8.1-6.52-1.62c-1.72-1.72-2.31-4.22-1.62-6.52c.18-.6-.45-1.08-.98-.76C9.23 8.87 8.35 10.33 8.1 12"/>
+        </svg>
+        <!-- SVG Floating Leaf 3 -->
+        <svg class="absolute w-8 h-8 text-emerald-500/20 floating-element top-1/3 right-1/4" style="animation-delay: 4s;" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 8C8 10 5.9 16.1 5.1 19c-.1.3.1.6.4.5c2.9-.8 9-2.9 11-11.9c.2-.7-.5-1.3-1.1-.9z"/>
+        </svg>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-20 max-w-5xl mx-auto px-6 text-center text-white">
+        <span class="inline-block px-4 py-1.5 rounded-full glass-panel text-xs font-semibold uppercase tracking-widest mb-6 animate-fade-in text-orange-400 border border-orange-500/30">
+          ✨ Finest Dining Culinary Experience
+        </span>
+        
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight mb-8 leading-tight">
+          Where Every Flavour Tells A
+          <span class="bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 bg-clip-text text-transparent">Gourmet Story</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-stone-200 mb-10 leading-relaxed font-light">
+          Welcome to <span class="font-semibold text-orange-400">RestaurantX</span>. Discover a theatrical harmony of classic techniques, progressive presentation, and fresh artisanal ingredients.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <a href="#reservation" class="w-full sm:w-auto px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white rounded-2xl font-bold text-md shadow-lg shadow-orange-600/30 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+            Reserve Table
+          </a>
+          <a href="#menu" class="w-full sm:w-auto px-8 py-4 glass-panel hover:bg-white/10 text-white rounded-2xl font-bold text-md border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+            Explore Menu
+          </a>
+        </div>
+      </div>
+
+      <!-- Bouncing Scroll Down Indicator -->
+      <a href="#menu" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 group text-white/75 hover:text-white transition-colors" aria-label="Scroll down to menu">
+        <span class="text-xs tracking-widest uppercase font-semibold text-stone-300">Scroll Down</span>
+        <svg class="w-6 h-6 animate-bounce text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ==========================================
+         MENU SECTION
+         ========================================== -->
+    <section id="menu" class="py-24 md:py-32 relative overflow-hidden">
+      <!-- Soft blurry backgrounds -->
+      <div class="absolute -top-40 -left-40 w-96 h-96 bg-orange-500/10 dark:bg-orange-500/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-amber-500/10 dark:bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 aos-item">
+          <span class="text-orange-600 dark:text-orange-500 text-sm font-semibold uppercase tracking-widest">Our Culinary Masterpieces</span>
+          <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mt-2 mb-4">Discover Our Curated Menu</h2>
+          <div class="w-12 h-1 bg-gradient-to-r from-orange-600 to-amber-500 mx-auto rounded-full mb-6"></div>
+          <p class="text-stone-600 dark:text-stone-400 font-light leading-relaxed">
+            Every dish is handcrafted by award-winning chefs using organic locally-sourced harvests. Experience our progression of recipes.
+          </p>
+        </div>
+
+        <!-- Dynamic Filter Controls panel -->
+        <div class="glass-panel p-6 rounded-2xl mb-12 flex flex-col gap-6 md:flex-row md:items-center justify-between shadow-sm aos-item">
+          <!-- Live Search Input -->
+          <div class="relative w-full md:max-w-xs">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" id="menu-search" placeholder="Search dish name..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm">
+          </div>
+
+          <!-- Price filter range slider -->
+          <div class="flex items-center gap-4 flex-grow md:justify-center">
+            <label for="price-range" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Max Price:</label>
+            <input type="range" id="price-range" min="39" max="1200" step="10" value="1200" class="w-40 accent-orange-600">
+            <span id="price-value" class="text-sm font-bold text-orange-600 dark:text-orange-400">₹1200</span>
+          </div>
+
+          <!-- Sorting Selector -->
+          <div class="flex items-center gap-2">
+            <label for="sort-by" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400 whitespace-nowrap">Sort By:</label>
+            <select id="sort-by" class="px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm cursor-pointer">
+              <option value="rating-desc">Highest Rated ⭐</option>
+              <option value="price-asc">Price: Low to High 💸</option>
+              <option value="price-desc">Price: High to Low 💰</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Food Categories Filter Bar -->
+        <div class="flex flex-wrap gap-3 justify-center mb-12 aos-item">
+          <button data-category="all" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full bg-orange-600 text-white transition-all cursor-pointer">All</button>
+          <button data-category="pizza" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Pizza</button>
+          <button data-category="burger" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Burger</button>
+          <button data-category="chinese" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Chinese</button>
+          <button data-category="indian" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Indian</button>
+          <button data-category="drinks" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Drinks</button>
+          <button data-category="cold-drinks" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Cold Drinks</button>
+          <button data-category="snacks" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Snacks</button>
+          <button data-category="rice" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Rice</button>
+          <button data-category="desserts" class="category-btn px-6 py-2.5 text-sm font-semibold rounded-full glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-all cursor-pointer">Desserts</button>
+        </div>
+
+        <!-- Menu Cards Grid Container -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 aos-item">
+          <!-- Populated dynamically via main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT & CHEF SECTION
+         ========================================== -->
+    <section id="about" class="py-24 md:py-32 bg-stone-100 dark:bg-stone-900/30 transition-colors duration-500">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          
+          <!-- Column 1: Graphic, Story Showcase -->
+          <div class="relative aos-slide-left">
+            <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative bg-stone-950 border border-stone-200/10">
+              <!-- Chef plate generation mockup image link -->
+              <img src="assets/images/chef.jpg" alt="Chef plating food in kitchen" loading="lazy" class="w-full h-full object-cover">
+              <!-- Chef badge overlay overlay -->
+              <div class="absolute bottom-6 left-6 right-6 glass-panel p-6 rounded-2xl flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full border-2 border-orange-500 overflow-hidden flex-shrink-0">
+                  <img src="assets/images/chef_face.jpg" alt="Chef Face Portrait" class="w-full h-full object-cover">
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-md text-stone-900 dark:text-stone-100">Master Chef Marcus Vance</h4>
+                  <p class="text-xs text-orange-600 dark:text-orange-400 font-medium">Head Culinary Designer</p>
+                </div>
+              </div>
+            </div>
+            <!-- Decorative floating ring -->
+            <div class="absolute -bottom-8 -right-8 w-44 h-44 border-4 border-dashed border-orange-600/30 rounded-full animate-spin pointer-events-none" style="animation-duration: 20s;" aria-hidden="true"></div>
+          </div>
+
+          <!-- Column 2: Story, Statistics counters -->
+          <div class="flex flex-col gap-8 aos-slide-right">
+            <div>
+              <span class="text-orange-600 dark:text-orange-500 text-sm font-semibold uppercase tracking-widest">Our Culinary Legacy</span>
+              <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mt-2 mb-6">Redefining Gastronomy Since 2012</h2>
+              <p class="text-stone-600 dark:text-stone-400 font-light leading-relaxed mb-6">
+                Born out of passion for exceptional ingredients and creative staging, RestaurantX started as a boutique kitchen table. Over a decade, it evolved into an award-winning laboratory where traditions intersect with modern textures.
+              </p>
+              <p class="text-stone-600 dark:text-stone-400 font-light leading-relaxed">
+                We design sensory dinners. From wood-fired flames to modern liquid nitrogen presentation, each step is choreographically managed to delight.
+              </p>
+            </div>
+
+            <!-- Stats Counters Block -->
+            <div class="grid grid-cols-2 gap-6 pt-6 border-t border-stone-200 dark:border-stone-800">
+              <div>
+                <span class="text-3xl sm:text-4xl font-extrabold font-display text-orange-600 dark:text-orange-500 flex items-center">
+                  <span class="stat-counter" data-target="15">0</span>+
+                </span>
+                <p class="text-xs font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-widest mt-1">Years of Craft</p>
+              </div>
+              <div>
+                <span class="text-3xl sm:text-4xl font-extrabold font-display text-orange-600 dark:text-orange-500 flex items-center">
+                  <span class="stat-counter" data-target="50">0</span>+
+                </span>
+                <p class="text-xs font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-widest mt-1">Signature Creations</p>
+              </div>
+              <div>
+                <span class="text-3xl sm:text-4xl font-extrabold font-display text-orange-600 dark:text-orange-500 flex items-center">
+                  <span class="stat-counter" data-target="12">0</span>
+                </span>
+                <p class="text-xs font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-widest mt-1">Culinary Artists</p>
+              </div>
+              <div>
+                <span class="text-3xl sm:text-4xl font-extrabold font-display text-orange-600 dark:text-orange-500 flex items-center">
+                  <span class="stat-counter" data-target="99">0</span>%
+                </span>
+                <p class="text-xs font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-widest mt-1">Happy Guests</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TESTIMONIALS SECTION
+         ========================================== -->
+    <section class="py-24 md:py-32 relative overflow-hidden">
+      <!-- Blurry color splashes -->
+      <div class="absolute top-1/2 left-0 w-80 h-80 bg-orange-600/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 aos-item">
+          <span class="text-orange-600 dark:text-orange-500 text-sm font-semibold uppercase tracking-widest">Guest Experiences</span>
+          <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mt-2 mb-4">Loved By Gourmands</h2>
+          <div class="w-12 h-1 bg-gradient-to-r from-orange-600 to-amber-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="relative max-w-4xl mx-auto px-12 aos-item">
+          <div class="overflow-hidden rounded-3xl glass-panel shadow-lg">
+            <!-- Sliding Track -->
+            <div id="carousel-track" class="flex transition-transform duration-500 ease-out" style="transform: translateX(0%);">
+              
+              <!-- Slide 1 -->
+              <div class="carousel-slide w-full flex-shrink-0 p-8 sm:p-12 flex flex-col items-center text-center">
+                <!-- Star Rating -->
+                <div class="flex gap-1 text-amber-500 mb-6" aria-label="5 stars rating">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <blockquote class="text-lg sm:text-xl font-light text-stone-700 dark:text-stone-300 italic mb-8 leading-relaxed">
+                  "The Wagyu burger is a masterclass in textures and seasoning. Combined with the moody glassmorphic styling and responsive table selection, RestaurantX offers a flawless evening."
+                </blockquote>
+                <div class="flex items-center gap-3">
+                  <img src="assets/images/avatar_1.jpg" alt="Eleanor Vance portrait" class="w-12 h-12 rounded-full object-cover border border-orange-500">
+                  <div class="text-left">
+                    <cite class="not-italic font-semibold font-display text-sm text-stone-900 dark:text-stone-100">Eleanor Vance</cite>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">Culinary Columnist</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="carousel-slide w-full flex-shrink-0 p-8 sm:p-12 flex flex-col items-center text-center">
+                <div class="flex gap-1 text-amber-500 mb-6" aria-label="5 stars rating">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <blockquote class="text-lg sm:text-xl font-light text-stone-700 dark:text-stone-300 italic mb-8 leading-relaxed">
+                  "Simply brilliant. The Truffle Mushroom pizza had a wonderfully charred, airy crust and the burrata was perfectly creamy. Booking online took less than 30 seconds."
+                </blockquote>
+                <div class="flex items-center gap-3">
+                  <img src="assets/images/avatar_2.jpg" alt="Julius Caesar portrait" class="w-12 h-12 rounded-full object-cover border border-orange-500">
+                  <div class="text-left">
+                    <cite class="not-italic font-semibold font-display text-sm text-stone-900 dark:text-stone-100">Julius Sterling</cite>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">Gourmet Guide critic</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="carousel-slide w-full flex-shrink-0 p-8 sm:p-12 flex flex-col items-center text-center">
+                <div class="flex gap-1 text-amber-500 mb-6" aria-label="5 stars rating">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <blockquote class="text-lg sm:text-xl font-light text-stone-700 dark:text-stone-300 italic mb-8 leading-relaxed">
+                  "A spectacular dining environment. The progressive lighting shifts perfectly with the sunset, and the cocktails are culinary pieces in their own right."
+                </blockquote>
+                <div class="flex items-center gap-3">
+                  <img src="assets/images/avatar_3.jpg" alt="Aria Sterling portrait" class="w-12 h-12 rounded-full object-cover border border-orange-500">
+                  <div class="text-left">
+                    <cite class="not-italic font-semibold font-display text-sm text-stone-900 dark:text-stone-100">Aria Chen</cite>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">Lifestyle Editor</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Manual Arrow Navigation Buttons -->
+          <button id="carousel-prev" class="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors cursor-pointer" aria-label="Previous review">
+            <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="carousel-next" class="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors cursor-pointer" aria-label="Next review">
+            <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <!-- Nav Indicators Dots -->
+          <div id="carousel-dots" class="flex gap-2 justify-center mt-6">
+            <!-- Rendered via main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         GALLERY SECTION
+         ========================================== -->
+    <section id="gallery" class="py-24 md:py-32 bg-stone-100 dark:bg-stone-900/30 transition-colors duration-500">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 aos-item">
+          <span class="text-orange-600 dark:text-orange-500 text-sm font-semibold uppercase tracking-widest">Visual Atmosphere</span>
+          <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mt-2 mb-4">Our Restaurant Gallery</h2>
+          <div class="w-12 h-1 bg-gradient-to-r from-orange-600 to-amber-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Image Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 aos-item">
+          
+          <!-- Photo 1 -->
+          <div class="gallery-item group relative overflow-hidden aspect-square rounded-2xl bg-stone-950 cursor-pointer" data-caption="Warm ambient table configuration setup">
+            <img src="assets/images/gallery_1.jpg" alt="Interior table setting with glasses" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1">
+            <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white scale-75 group-hover:scale-100 transition-transform duration-300 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Photo 2 -->
+          <div class="gallery-item group relative overflow-hidden aspect-square rounded-2xl bg-stone-950 cursor-pointer" data-caption="Chef plating a gourmet signature course">
+            <img src="assets/images/gallery_2.jpg" alt="Chef plating food with precision" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1">
+            <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white scale-75 group-hover:scale-100 transition-transform duration-300 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Photo 3 -->
+          <div class="gallery-item group relative overflow-hidden aspect-square rounded-2xl bg-stone-950 cursor-pointer" data-caption="RestaurantX luxurious architectural exterior layout at sunset">
+            <img src="assets/images/gallery_3.jpg" alt="Restaurant facade outside view" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1">
+            <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white scale-75 group-hover:scale-100 transition-transform duration-300 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Photo 4 -->
+          <div class="gallery-item group relative overflow-hidden aspect-square rounded-2xl bg-stone-950 cursor-pointer" data-caption="Cozy velvet dining lounge corner">
+            <img src="assets/images/gallery_4.jpg" alt="Interior lounge seatings" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1">
+            <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white scale-75 group-hover:scale-100 transition-transform duration-300 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal Screen (Hidden by default) -->
+    <div id="lightbox" class="fixed inset-0 z-[200] bg-stone-950/95 backdrop-blur-md hidden items-center justify-center p-6 cursor-zoom-out" aria-hidden="true" role="dialog" aria-label="Image Zoom Lightbox">
+      <button id="lightbox-close" class="absolute top-6 right-6 p-3 text-white/70 hover:text-white transition-colors glass-panel rounded-full cursor-pointer" aria-label="Close zoom overlay">
+        <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="max-w-4xl max-h-[80vh] flex flex-col items-center gap-4 cursor-default">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[70vh] rounded-xl object-contain shadow-2xl">
+        <p id="lightbox-caption" class="text-white text-center font-display text-sm font-medium tracking-wide"></p>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         RESERVATION SECTION
+         ========================================== -->
+    <section id="reservation" class="py-24 md:py-32 relative overflow-hidden">
+      <!-- Background lighting -->
+      <div class="absolute bottom-[-100px] left-[10%] w-[350px] h-[350px] bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-4xl mx-auto px-6">
+        <!-- Header -->
+        <div class="text-center mb-12 aos-item">
+          <span class="text-orange-600 dark:text-orange-500 text-sm font-semibold uppercase tracking-widest">Reserve Your Seat</span>
+          <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mt-2 mb-4">Book A Dinner Table</h2>
+          <div class="w-12 h-1 bg-gradient-to-r from-orange-600 to-amber-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Glass Reservation Form Container -->
+        <div class="glass-panel p-8 sm:p-12 rounded-3xl shadow-xl border border-stone-200/20 aos-zoom-in">
+          <form id="reservation-form" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            
+            <!-- Full Name -->
+            <div class="flex flex-col gap-2">
+              <label for="res-name" class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">Full Name *</label>
+              <input type="text" id="res-name" required placeholder="E.g. James Smith" class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm">
+            </div>
+
+            <!-- Phone Number -->
+            <div class="flex flex-col gap-2">
+              <label for="res-phone" class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">Phone Number *</label>
+              <input type="tel" id="res-phone" required placeholder="E.g. 91-87035*****" class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm">
+            </div>
+
+            <!-- Email Address -->
+            <div class="flex flex-col gap-2">
+              <label for="res-email" class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">Email Address *</label>
+              <input type="email" id="res-email" required placeholder="E.g. james@gmail.com" class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm">
+            </div>
+
+            <!-- Number of Guests -->
+            <div class="flex flex-col gap-2">
+              <label for="res-guests" class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">Number of Guests *</label>
+              <select id="res-guests" required class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm cursor-pointer">
+                <option value="2">2 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="8">8 Guests</option>
+                <option value="10">10+ Guests (Group Event)</option>
+              </select>
+            </div>
+
+            <!-- Date Picker -->
+            <div class="flex flex-col gap-2">
+              <label for="res-date" class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">Select Date *</label>
+              <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm cursor-pointer">
+            </div>
+
+            <!-- Time Picker -->
+            <div class="flex flex-col gap-2">
+              <label for="res-time" class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">Select Time Slot *</label>
+              <select id="res-time" required class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm cursor-pointer">
+                <option value="11:30 AM">11:30 AM (Lunch)</option>
+                <option value="01:00 PM">01:00 PM (Lunch)</option>
+                <option value="02:30 PM">02:30 PM (Lunch)</option>
+                <option value="05:30 PM">05:30 PM (Dinner)</option>
+                <option value="07:00 PM">07:00 PM (Dinner)</option>
+                <option value="08:30 PM">08:30 PM (Dinner)</option>
+                <option value="10:00 PM">10:00 PM (Late Night)</option>
+              </select>
+            </div>
+
+            <!-- Special Requests / Notes -->
+            <div class="flex flex-col gap-2 sm:col-span-2">
+              <label for="res-requests" class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">Special Notes (Dietary requirements / Occasions)</label>
+              <textarea id="res-requests" rows="3" placeholder="E.g. anniversary booking, gluten free preferences..." class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50 focus:outline-none focus:border-orange-500 text-sm resize-none"></textarea>
+            </div>
+
+            <!-- Submit button -->
+            <div class="sm:col-span-2 mt-4">
+              <button type="submit" class="w-full py-4 bg-gradient-to-r from-orange-700 to-orange-500 hover:from-orange-800 hover:to-orange-600 text-white rounded-xl font-bold tracking-wide transition-all hover:scale-[1.01] active:scale-95 shadow-lg shadow-orange-600/20 cursor-pointer">
+                Confirm Reservation
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Success Popup Drawer -->
+    <div id="reservation-success-modal" class="fixed inset-0 z-[200] bg-stone-950/80 backdrop-blur-md hidden items-center justify-center p-6" aria-hidden="true" role="dialog" aria-label="Reservation Success Notification">
+      <div class="w-full max-w-md glass-panel p-8 rounded-3xl text-center flex flex-col items-center gap-6 border border-stone-200/20 scale-95 transition-all duration-300">
+        <!-- Big Check Circle Icon -->
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+          <svg class="w-8 h-8 fill-none stroke-current" stroke-width="3" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        
+        <div>
+          <h3 class="font-display font-extrabold text-2xl mb-2 text-stone-900 dark:text-stone-100">Booking Confirmed!</h3>
+          <p class="text-stone-650 dark:text-stone-400 text-sm">We are thrilled to host you. Your confirmation details are shown below:</p>
+        </div>
+
+        <!-- Summary Details Panel -->
+        <div class="w-full py-4 px-6 rounded-2xl bg-stone-100/50 dark:bg-stone-900/50 text-left border border-stone-200/10">
+          <div class="flex justify-between py-2 border-b border-stone-200/10 text-sm">
+            <span class="text-stone-500">Guests:</span>
+            <span id="modal-guest-count" class="font-bold text-stone-900 dark:text-stone-100"></span>
+          </div>
+          <div class="flex justify-between py-2 text-sm">
+            <span class="text-stone-500">Schedule:</span>
+            <span id="modal-date-time" class="font-bold text-stone-900 dark:text-stone-100"></span>
+          </div>
+        </div>
+
+        <p class="text-xs text-stone-500">A reservation code and digital pass has been emailed to you.</p>
+
+        <button id="close-success-modal" class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-semibold transition-colors cursor-pointer">
+          Awesome, thank you!
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         CONTACT & DIRECTIONS
+         ========================================== -->
+    <section id="contact" class="py-24 md:py-32 bg-stone-100 dark:bg-stone-900/30 transition-colors duration-500">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          
+          <!-- Column 1: Info and Live Clock opening hours -->
+          <div class="flex flex-col gap-8 aos-slide-left">
+            <div>
+              <span class="text-orange-600 dark:text-orange-500 text-sm font-semibold uppercase tracking-widest">Connect with Us</span>
+              <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mt-2 mb-4">Location & Hours</h2>
+              <div class="w-12 h-1 bg-gradient-to-r from-orange-600 to-amber-500 rounded-full mb-6"></div>
+              <p class="text-stone-600 dark:text-stone-400 font-light leading-relaxed">
+                Nestled in the heart of the culinary district, RestaurantX offers a luxury retreat for refined food.
+              </p>
+            </div>
+
+            <!-- Details checklist -->
+            <div class="flex flex-col gap-4">
+              <!-- Location Address -->
+              <div class="flex items-start gap-4">
+                <div class="p-3 rounded-xl glass-panel text-orange-600 dark:text-orange-500 flex-shrink-0">
+                  <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-display font-semibold text-sm text-stone-900 dark:text-stone-100">RestaurantX Manhattan</h4>
+                  <p class="text-stone-500 dark:text-stone-400 text-xs mt-0.5">Jatani Road, near centurion university, Khurda, Odisha, 752050</p>
+                </div>
+              </div>
+
+              <!-- Phone Numbers -->
+              <div class="flex items-start gap-4">
+                <div class="p-3 rounded-xl glass-panel text-orange-600 dark:text-orange-500 flex-shrink-0">
+                  <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-display font-semibold text-sm text-stone-900 dark:text-stone-100">Direct Reservations Desk</h4>
+                  <p class="text-stone-500 dark:text-stone-400 text-xs mt-0.5">+91 87269 65701</p>
+                </div>
+              </div>
+
+              <!-- Opening Hours with Live Clock -->
+              <div class="flex items-start gap-4">
+                <div class="p-3 rounded-xl glass-panel text-orange-600 dark:text-orange-500 flex-shrink-0">
+                  <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div class="flex-grow">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-display font-semibold text-sm text-stone-900 dark:text-stone-100">Opening Hours Status</h4>
+                    <span id="business-status"></span>
+                  </div>
+                  <p class="text-stone-500 dark:text-stone-400 text-xs mt-0.5">Monday - Sunday: 11:00 AM - 11:00 PM</p>
+                  <p class="text-orange-600 dark:text-orange-400 text-[10px] font-bold mt-1 tracking-wider uppercase">Local Time: <span id="live-clock"></span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links Grid -->
+            <div class="flex items-center gap-3">
+              <a href="#" class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors" aria-label="Follow us on Instagram">
+                <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors" aria-label="Follow us on Facebook">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center text-stone-700 dark:text-stone-300 hover:text-orange-600 transition-colors" aria-label="Follow us on Twitter/X">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 2: Google Maps Embed (Dark Theme compatibility styling) -->
+          <div class="relative aos-slide-right w-full h-[350px] sm:h-[400px] rounded-3xl overflow-hidden shadow-2xl bg-stone-900 border border-stone-200/10">
+            <iframe 
+              src="https://maps.google.com/maps?q=Centurion%20University%2C%20Jatani%20Road%2C%20Khurda%2C%20Odisha%20752050&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+              class="w-full h-full border-0 grayscale dark:invert-[90%] dark:hue-rotate-180" 
+              allowfullscreen="" 
+              loading="lazy"
+              title="Google Map showing RestaurantX Location"
+              aria-label="Google Map showing RestaurantX Location">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="bg-stone-950 text-stone-400 py-16 border-t border-stone-900">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      
+      <!-- Footer Column 1: Restaurant Info -->
+      <div class="flex flex-col gap-4">
+        <span class="font-display font-extrabold text-xl tracking-wider bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent">
+          RESTAURANTX
+        </span>
+        <p class="text-sm font-light leading-relaxed">
+          Premium fine dining crafted in Odisha. Explore progressive taste formulations, local sustainable materials, and elegant ambiance.
+        </p>
+      </div>
+
+      <!-- Footer Column 2: Quick Links -->
+      <div>
+        <h4 class="font-display text-white font-bold text-sm uppercase tracking-wider mb-6">Quick Links</h4>
+        <nav class="flex flex-col gap-3 text-sm font-light" aria-label="Footer quick navigation">
+          <a href="#home" class="hover:text-orange-500 transition-colors">Home</a>
+          <a href="#menu" class="hover:text-orange-500 transition-colors">Culinary Menu</a>
+          <a href="#about" class="hover:text-orange-500 transition-colors">Chef & Story</a>
+          <a href="#gallery" class="hover:text-orange-500 transition-colors">Atmosphere Gallery</a>
+          <a href="#reservation" class="hover:text-orange-500 transition-colors">Book A Table</a>
+          <a href="#contact" class="hover:text-orange-500 transition-colors">Location & Hours</a>
+        </nav>
+      </div>
+
+      <!-- Footer Column 3: Newsletter Sign up -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-display text-white font-bold text-sm uppercase tracking-wider mb-2">Gourmet Newsletter</h4>
+        <p class="text-xs font-light">Subscribe to receive exclusive invitations to culinary tastings, chef menus, and special dates.</p>
+        <form class="flex gap-2" onsubmit="event.preventDefault(); alert('Subscribed to gourmet updates!');">
+          <label for="newsletter-email" class="sr-only">Email Address</label>
+          <input type="email" id="newsletter-email" required placeholder="Your email..." class="bg-stone-900 border border-stone-800 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:border-orange-500 flex-grow">
+          <button type="submit" class="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold text-xs transition-colors cursor-pointer">
+            Join
+          </button>
+        </form>
+      </div>
+
+      <!-- Footer Column 4: Instagram Grid mock -->
+      <div>
+        <h4 class="font-display text-white font-bold text-sm uppercase tracking-wider mb-6">Instagram Moments</h4>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-800/10">
+            <img src="assets/images/pizza.jpg" alt="Instagram moment pizza" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-800/10">
+            <img src="assets/images/burger.jpg" alt="Instagram moment burger" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-800/10">
+            <img src="assets/images/chinese.jpg" alt="Instagram moment dumplings" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-800/10">
+            <img src="assets/images/indian.jpg" alt="Instagram moment butter chicken" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-800/10">
+            <img src="assets/images/drink.jpg" alt="Instagram moment cocktail" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-800/10">
+            <img src="assets/images/dessert.jpg" alt="Instagram moment lava cake" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright & Disclaimer -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-stone-900 flex flex-col md:flex-row items-center justify-between text-xs font-light text-stone-600 gap-4">
+      <p>&copy; 2026 RestaurantX. All Rights Reserved. Crafted for Portfolio Showcase.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-orange-500 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-orange-500 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       EXTRA FLOATING BUTTONS
+       ========================================== -->
+
+  <!-- 1. Floating Sticky Reservation Trigger Button -->
+  <a href="#reservation" class="fixed bottom-6 left-6 z-[49] px-4 py-3 bg-gradient-to-r from-orange-700 to-orange-500 text-white font-bold rounded-2xl shadow-xl flex items-center gap-2 hover:scale-105 active:scale-95 transition-all text-xs" aria-label="Book a table shortcut">
+    <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M19 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
+    Book A Table
+  </a>
+
+  <!-- 2. Floating WhatsApp Support Button -->
+  <a href="https://wa.me/15557997373" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-20 z-[49] w-12 h-12 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all" aria-label="Contact us on WhatsApp">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+      <path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.761.459 3.479 1.332 4.992l-1.352 4.939 5.056-1.326c1.464.798 3.109 1.218 4.791 1.218l.006.002c5.503 0 9.985-4.482 9.985-9.988.001-2.66-1.033-5.161-2.915-7.045C17.164 3.033 14.667 2 12.012 2zm-.006 18.28c-1.579 0-3.13-.424-4.486-1.228l-.322-.192-3.332.873.889-3.245-.211-.336A8.212 8.212 0 0 1 3.23 11.99c0-4.536 3.69-8.226 8.229-8.226 2.197.001 4.262.857 5.814 2.411 1.551 1.553 2.404 3.62 2.403 5.818-.002 4.537-3.692 8.227-8.229 8.227h-.041z"/>
+    </svg>
+  </a>
+
+  <!-- 3. Scroll to Top Button (Hidden by default, shown on scroll) -->
+  <button id="scroll-top-btn" class="fixed bottom-6 right-6 z-[49] w-12 h-12 glass-panel text-stone-700 dark:text-stone-300 hover:text-orange-600 rounded-2xl shadow-xl flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 cursor-pointer" aria-label="Scroll to top of page">
+    <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2.5" viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+</body>
+</html>
